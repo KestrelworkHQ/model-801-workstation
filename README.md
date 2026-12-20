@@ -38,9 +38,19 @@ function footprint(topsPerRow, facing, width = 1397, depth = 685.8) {
 console.log(footprint(3, true)); // { length: 4199, depth: 1421.6 }
 ```
 
+## Check the scale of a floor plan
+
+A screenshot can keep the correct width and still gain 160 mm of room depth. [Try the two-wall scale checker](https://kestrelworkhq.github.io/model-801-workstation/floor-plan-scale.html) or open [floor-plan-scale.html](floor-plan-scale.html) offline.
+
+1. Start with a 4,800 mm wall that spans 480 pixels. Each pixel represents 10 mm.
+2. Select **Stretch vertically by 5%**. The width stays the same. The second wall grows from 320 to 336 pixels, so the plan now predicts 3,360 mm for a 3,200 mm room.
+3. Reset and move point B. A misplaced endpoint can also cause a mismatch. Check both endpoints before replacing the drawing.
+
+The calculator uses a sample room. For the actual installation, measure a second wall independently and check the space the chairs and cabinet doors need.
+
 ## Check the space around the desk
 
-A pair of 600 mm deep chairs placed flush against opposite worktop edges increases the static depth to **2,621.6 mm**. Pull an office chair back, stand up and open the nearest cupboard before judging the clearance. Check the width across the arms of an ergonomic chair as well as the width of the seat.
+A pair of 600 mm deep chairs placed flush against opposite worktop edges increases the static depth to **2,621.6 mm**. Pull an office chair back, stand up and open the nearest cupboard before judging the clearance. Check the width across the arms of an ergonomic chair as well as the width of the seat. The [illustrated chair clearance guide](https://kestrelwork.com/blogs/news/office-chair-armrest-clearance-desk-height) shows how to measure the space under a drawer.
 
 - [Compare ergonomic office chairs](https://kestrelwork.com/collections/kestrelwork-ergonomic-office-chairs) for different seat heights and arm adjustments.
 - Model 801 has a fixed 730 mm surface. For a [standing desk](https://kestrelwork.com/collections/kestrelwork-desks), check the full lift range and cable slack. A height-adjustable desk also needs to reach your seated keyboard height.
