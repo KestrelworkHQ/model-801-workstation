@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Check the scale of a floor plan | Kestrelwork</title>
+<meta name="description" content="Calibrate a sample office plan from a measured wall, then use a second wall to check for stretching. An interactive example with dimensions in millimetres.">
+<style>
+:root{--ink:#11243e;--blue:#124fcf;--muted:#4e6076;--line:#d5dee8;--soft:#edf4fc;--paper:white;--warn:#8b3916}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#f8fafc;font:16px/1.52 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif}
+main{max-width:1160px;margin:auto;padding:26px 32px 36px}
+header,.toolbar,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{border-bottom:1px solid var(--line);padding-bottom:16px}
+.brand{font-weight:750;letter-spacing:-1px;font-size:23px;color:var(--blue)}
+.note{color:var(--muted);font-size:14px}
+h1{font-size:clamp(32px,4.4vw,52px);line-height:1.06;letter-spacing:-.045em;margin:30px 0 12px}
+p{margin:0}
+.intro{font-size:18px;color:var(--muted);max-width:790px;margin-bottom:24px}
+.sheet{border:1px solid var(--line);border-radius:16px;display:grid;grid-template-columns:1.7fr 1fr;overflow:hidden;background:white}
+figure{background:#f1f6fc;margin:0;display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+.toolbar{padding:20px 23px 6px;flex-wrap:wrap}
+button,input{font:inherit;color:inherit}
+button{border:1px solid #b8c8dd;background:white;cursor:pointer;border-radius:8px;padding:9px 14px;font-weight:600;font-size:14px;min-height:42px}
+button:hover{background:#e4ebfb}
+button[aria-pressed=true]{background:var(--blue);color:white;border-color:var(--blue)}
+button:focus-visible,input:focus-visible{outline:3px solid #2364d6;outline-offset:3px}
+#reset{border:0;color:var(--blue);background:transparent;padding-inline:4px}
+#plan{width:100%;height:auto;display:block;overflow:visible}
+#grip{cursor:ew-resize;touch-action:none;outline:none}
+#grip:focus-visible .halo{stroke:var(--ink);stroke-width:3}
+#grip:hover .halo{opacity:1}
+figcaption{font-size:14px;color:#354d67;margin:0 24px 21px}
+aside{border-left:1px solid var(--line);padding:25px 26px 24px;display:flex;flex-direction:column;justify-content:center;gap:20px}
+h2{font-size:19px;letter-spacing:-.025em;line-height:1.25;margin:0 0 9px}
+.row{margin-top:12px}
+label{font-size:15px;font-weight:550}
+.input{background:white;border:1px solid #b1c2d6;display:flex;align-items:center;gap:1px;border-radius:7px;padding-right:9px;color:var(--muted);font-size:14px}
+input{border:0;width:88px;padding:10px 4px 10px 9px;color:var(--ink);font-weight:600;font-size:16px;border-radius:7px}
+.output{border-top:1px solid var(--line);padding-top:18px;font-variant-numeric:tabular-nums}
+.output .row{font-size:15px;align-items:baseline;flex-wrap:wrap;gap:4px}
+.output .row strong{color:var(--blue)}
+#status{background:#e8f6f0;color:#0c5b40;border-radius:10px;padding:15px;font-size:14px}
+#status.warn{color:var(--warn);background:#fff0e5}
+#status strong{display:block;font-size:18px;line-height:1.25;margin-bottom:6px}
+.math{margin:25px 0;display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.math p{font-size:15px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding-top:18px;flex-wrap:wrap}
+a{color:var(--blue);font-weight:600;text-underline-offset:3px}
+@media(max-width:850px){main{padding:20px 16px}.sheet,.math{grid-template-columns:1fr}.math{gap:20px}aside{border:0;border-top:1px solid var(--line);padding:20px}.intro{font-size:16px}.toolbar{padding:12px 15px 0}figcaption{margin:0 16px 16px}.brand{font-size:21px}header .note{font-size:12px}}
+@media(max-width:480px){.toolbar{gap:6px}button{font-size:13px;padding:7px 10px}.toolbar .note{display:none}h1{margin-top:20px}.input input{width:78px}.measure{font-size:25px}}
+@media print{body{background:white}main{padding:0}.sheet{break-inside:avoid}.toolbar button{display:none}.sheet{grid-template-columns:1.25fr 1fr}aside{padding:14px}*{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand">Kestrelwork</div><span class="note">Workspace planning &nbsp; / &nbsp; 01</span></header>
+<h1>Is your floor plan to scale?</h1>
+<p class="intro">One measured wall sets the scale. A second wall helps catch a stretched drawing. Try stretching this office plan by 5% and watch the depth change.</p>
+<div class="sheet">
+<figure>
+<div class="toolbar"><span class="note">Sample office</span><button id="stretch" type="button" aria-pressed="false">Stretch vertically by 5%</button><button id="reset" type="button">Reset</button></div>
+<svg id="plan" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 505" role="group" aria-labelledby="title desc">
+<title id="title">Top view of a two-desk office with two measured walls</title>
+<desc id="desc">The top wall spans 480 drawing pixels. Drag point B horizontally to adjust the reference span. The right wall is a separate check.</desc>
+<defs>
+<pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse" x="90" y="80"><path d="M20 0H0V20" stroke="#dce6ef" stroke-width="1.25" fill="none"/></pattern>
+<g id="desk" stroke="#815f43" stroke-width="1.8">
+<rect x="0" y="0" width="146" height="72" rx="5" fill="#f6d6b6"/>
+<path d="M7 8H139M7 15H39M102 19H135M8 63H50M114 62H138" fill="none" stroke="#e1b185" stroke-width="1"/>
+<rect x="60" y="10" width="26" height="15" rx="3" fill="#a4b3c5" stroke="#273d55"/>
+<rect x="42" y="16" width="62" height="6" rx="2" fill="#273d55" stroke="#273d55"/>
+<rect x="47" y="44" width="52" height="15" rx="3" fill="white" stroke="#6b8197"/>
+<rect x="108" y="45" width="8" height="13" rx="4" fill="white" stroke="#6b8197"/>
+<circle cx="20" cy="22" r="7" fill="#fcfaf5"/><path d="M27 19q8 2 0 6" fill="none"/>
+<g transform="translate(73 110)" stroke="#1d456f">
+<circle r="28" fill="#aec9ea"/><rect x="-24" y="-25" width="48" height="46" rx="13" fill="#a1c3ed"/>
+<path d="M-28 -13V10M28 -13V10M-23 19Q0 37 23 19" fill="none" stroke-width="7" stroke-linecap="round"/>
+</g></g>
+<g id="plant"><circle r="20" fill="#f1d3b7" stroke="#9b7357" stroke-width="2"/><g fill="#4b926d" stroke="#2d6a51" stroke-width="1.3"><ellipse rx="9" ry="18" cy="-12"/><ellipse rx="11" ry="18" cy="-12" transform="rotate(70)"/><ellipse rx="10" ry="19" cy="-12" transform="rotate(145)"/><ellipse rx="10" ry="17" cy="-12" transform="rotate(218)"/><ellipse rx="9" ry="18" cy="-12" transform="rotate(282)"/></g><circle r="8" fill="#93c295"/></g>
+</defs>
+<g id="room" transform="translate(90 80)">
+<rect width="480" height="320" fill="#fff"/>
+<rect width="480" height="320" fill="url(#grid)"/>
+<path d="M0 0H480V320H430M340 320H0V0" fill="none" stroke="#20364c" stroke-width="9" stroke-linecap="square"/>
+<path d="M430 320V230" stroke="#526d87" stroke-width="4"/>
+<path d="M430 230A90 90 0 0 0 340 320" stroke="#6c849f" stroke-width="2" stroke-dasharray="5 4" fill="none"/>
+<rect x="-5" y="92" width="10" height="137" stroke="#526f8a" stroke-width="2" fill="#e2f4ff"/><path d="M0 92V229M-5 160H5" stroke="#526f8a" stroke-width="2"/>
+<use href="#desk" x="56" y="36"/><use href="#desk" x="247" y="36"/>
+<use href="#plant" x="442" y="48"/><use href="#plant" x="44" y="274"/>
+<rect x="101" y="278" width="165" height="36" rx="3" fill="#d6e5f3" stroke="#526f8a" stroke-width="2"/>
+<path d="M156 278V314M211 278V314M119 285H138M174 285H193M229 285H248" stroke="#526f8a" stroke-width="2"/>
+</g>
+<g fill="none" stroke="#617895" stroke-width="1.7">
+<path d="M600 80H626M613 80V400M600 400H626" id="depthLine"/>
+</g>
+<text class="measure" id="depthPx" x="0" y="0" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" font-weight="bold" fill="#304761" transform="translate(649 240) rotate(-90)">320 px</text>
+<g stroke="#124fcf" fill="none" stroke-width="2">
+<path id="lead" d="M90 80H570" stroke-width="5"/>
+<path d="M90 54V37M90 45H570M570 37V54" id="spanLine"/>
+</g>
+<g font-family="Arial,sans-serif" text-anchor="middle" font-weight="bold">
+<text id="spanPx" class="measure" x="330" y="32" fill="#124fcf" font-size="21">480 px</text>
+<circle cx="90" cy="80" r="17" fill="#124fcf" stroke="white" stroke-width="3"/>
+<text x="90" y="87" font-size="19" fill="white">A</text>
+<g id="grip" transform="translate(570 80)" tabindex="0" role="slider" aria-label="Reference span from A to B in drawing pixels" aria-valuemin="100" aria-valuemax="530" aria-valuenow="480" aria-orientation="horizontal">
+<circle r="37" fill="#ffffff" fill-opacity="0" pointer-events="all"/>
+<circle r="28" fill="#adcaff" opacity=".75" class="halo"/>
+<circle r="20" fill="#124fcf" stroke="white" stroke-width="3"/>
+<text y="7" font-size="19" fill="white" style="user-select:none">B</text>
+<path d="M-24 -5l-6 5 6 5M24 -5l6 5-6 5" fill="none" stroke="#124fcf" stroke-width="3"/>
+</g>
+</g>
+<text id="drawingState" x="330" y="467" font-family="Arial,sans-serif" font-size="19" text-anchor="middle" fill="#405978">Original proportions</text>
+</svg>
+<figcaption>Drag the blue B handle to the right end of the top wall. For fine adjustments, focus B and use the arrow keys. The drawing has its own pixel grid at every screen size.</figcaption>
+</figure>
+<aside>
+<section>
+<h2>Measured in the room</h2>
+<p class="note">Use the same endpoints on the plan and in the room.</p>
+<div class="row"><label for="width">Top wall A–B</label><div class="input"><input id="width" type="number" min="1" max="999999" step="1" value="4800" inputmode="numeric" aria-label="Top wall in millimetres">mm</div></div>
+<div class="row"><label for="depth">Right wall</label><div class="input"><input id="depth" type="number" min="1" max="999999" step="1" value="3200" inputmode="numeric" aria-label="Right wall in millimetres">mm</div></div>
+</section>
+<section class="output">
+<h2>Calculated from the plan</h2>
+<div class="row"><span>Scale</span><strong id="scale">10 mm/px</strong></div>
+<div class="row"><span>Predicted depth</span><strong id="pred">3,200 mm</strong></div>
+<div class="row"><span>Difference</span><strong id="delta">0 mm</strong></div>
+</section>
+<section id="status" role="status" aria-live="polite" aria-atomic="true"><strong id="summary">Both measurements agree</strong><p id="hint">These two walls agree. Check another dimension near the furniture before ordering.</p></section>
+</aside>
+</div>
+<div class="math">
+<section><h2>How the scale works</h2><p id="equation">4,800 mm ÷ 480 px = 10 mm/px. Multiply 320 px by that scale to get 3,200 mm.</p></section>
+<section><h2>What the check can miss</h2><p>A diagonal camera angle or a warped scan can change scale across the room. Check a third distance near the desk, and measure tight gaps in person.</p></section>
+</div>
+<footer><span class="note">Illustrative floor plan · All calculations run on this device.</span><a href="https://kestrelwork.com/pages/design-your-workspace">Plan your workspace with Kestrelwork ↗</a></footer>
+<noscript>Enable JavaScript to adjust the drawing and recalculate the scale.</noscript>
+</main>
+<script>
+'use strict';
+function calibrate(widthMm, spanPx, depthPx, depthMm) {
+  if (![widthMm, spanPx, depthPx, depthMm].every(n => Number.isFinite(n) && n > 0)) {
+    throw new RangeError('All four measurements must be positive and finite.');
+  }
+  const mmPerPx = widthMm / spanPx;
+  const predictedMm = depthPx * mmPerPx;
+  const differenceMm = predictedMm - depthMm;
+  return {mmPerPx, predictedMm, differenceMm, errorPct: 100 * differenceMm / depthMm};
+}
+const el = id => document.getElementById(id);
+const svg = el('plan'), grip = el('grip'), widthInput = el('width'), depthInput = el('depth');
+const format = (n, digits=1) => n.toLocaleString('en-US', {maximumFractionDigits:digits});
+const out = (id,value) => {el(id).textContent=value};
+let spanPx = 480, stretched = false, dragging = null;
+function update(){
+  const depthPx = stretched ? 336 : 320;
+  const bx = 90 + spanPx;
+  grip.setAttribute('transform','translate('+bx+' 80)');
+  grip.setAttribute('aria-valuenow',spanPx);
+  grip.setAttribute('aria-valuetext',spanPx+' drawing pixels');
+  el('room').setAttribute('transform','translate(90 80) scale(1 '+depthPx/320+')');
+  el('spanLine').setAttribute('d','M90 54V37M90 45H'+bx+'M'+bx+' 37V54');
+  el('lead').setAttribute('d','M90 80H'+bx);
+  el('spanPx').setAttribute('x',90+spanPx/2);
+  out('spanPx',spanPx+' px');
+  el('depthLine').setAttribute('d','M600 80H626M613 80V'+(80+depthPx)+'M600 '+(80+depthPx)+'H626');
+  el('depthPx').setAttribute('transform','translate(649 '+(80+depthPx/2)+') rotate(-90)');
+  out('depthPx',depthPx+' px');
+  el('stretch').setAttribute('aria-pressed',String(stretched));
+  out('stretch',stretched?'Restore proportions':'Stretch vertically by 5%');
+  out('drawingState',stretched?'Vertical stretch +5%':'Original proportions');
+  const invalid = [widthInput,depthInput].map(input=>{
+    const bad = !input.validity.valid || !input.value;
+    input.setAttribute('aria-invalid',String(bad));
+    return bad;
+  }).some(Boolean);
+  if(invalid){
+    for(const id of ['scale','pred','delta']) out(id,'—');
+    el('status').classList.add('warn');
+    out('summary','Check the measurements');
+    out('hint','Enter whole millimetres from 1 to 999,999 for each wall.');
+    out('equation','Divide the top wall length by its span in drawing pixels. Multiply the right wall span by that scale.');
+    return;
+  }
+  const widthMm = widthInput.valueAsNumber, depthMm = depthInput.valueAsNumber;
+  const {mmPerPx,predictedMm,differenceMm,errorPct} = calibrate(widthMm,spanPx,depthPx,depthMm);
+  const match = Math.abs(differenceMm)<1e-7, sign = !match && differenceMm>0?'+':'';
+  out('scale',format(mmPerPx,5)+' mm/px');
+  out('pred',format(predictedMm,2)+' mm');
+  out('delta',match?'0 mm':sign+format(differenceMm,3)+' mm');
+  el('status').classList.toggle('warn',!match);
+  out('summary',match?'Both measurements agree':(Math.abs(errorPct)<0.01?'<0.01':format(Math.abs(errorPct),2))+'% '+(differenceMm>0?'too deep':'too shallow'));
+  out('hint',spanPx!==480?'Align B with the right end of the top wall. The full sample wall spans 480 px.':match?'These two walls agree. Check another dimension near the furniture before ordering.':'Verify both wall lengths and endpoints. If they are correct, go back to the original drawing and check its proportions.');
+  out('equation',format(widthMm)+' mm ÷ '+spanPx+' px ≈ '+format(mmPerPx,5)+' mm/px. Multiplying '+depthPx+' px by the full scale gives about '+format(predictedMm,2)+' mm.');
+}
+function setSpan(n){spanPx=Math.max(100,Math.min(530,Math.round(n)));update()}
+function drawingX(e){return new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse()).x}
+grip.addEventListener('pointerdown',e=>{
+  if(dragging || e.button!==0)return;
+  e.preventDefault();grip.focus({preventScroll:true});
+  dragging={id:e.pointerId,offset:drawingX(e)-spanPx};grip.setPointerCapture(e.pointerId);
+});
+grip.addEventListener('pointermove',e=>{if(dragging && e.pointerId===dragging.id)setSpan(drawingX(e)-dragging.offset)});
+grip.addEventListener('lostpointercapture',()=>{dragging=null});
+grip.addEventListener('keydown',e=>{
+  const step=e.shiftKey?10:1;
+  const choices={ArrowLeft:spanPx-step,ArrowDown:spanPx-step,ArrowRight:spanPx+step,ArrowUp:spanPx+step,Home:100,End:530};
+  if(Object.hasOwn(choices,e.key)){e.preventDefault();setSpan(choices[e.key])}
+});
+for(const input of [widthInput,depthInput])input.addEventListener('input',update);
+el('stretch').addEventListener('click',()=>{stretched=!stretched;update()});
+el('reset').addEventListener('click',()=>{widthInput.value=4800;depthInput.value=3200;stretched=false;setSpan(480)});
+update();
+</script>
+</body>
+</html>
