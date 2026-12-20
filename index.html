@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Model 801 • Interactive workstation study | Kestrelwork</title>
+<meta name="description" content="Rotate a scale model and compare the overall size of single and facing rows of Model 801 office desks. A self-contained SVG example from Kestrelwork.">
+<style>
+:root{--ink:#172c49;--blue:#144fc8;--muted:#52647a;--line:#d7e0ea}
+*{box-sizing:border-box}body{margin:0;background:#fafbf9;color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+main{max-width:1260px;padding:22px 32px 35px;margin:auto}
+header,.row,.titlebar,.nav,footer,.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding-bottom:16px;border-bottom:1px solid var(--line)}
+.brand{font-size:24px;font-weight:760;color:var(--blue);letter-spacing:-1.1px}
+.muted,small,footer{color:var(--muted);font-size:14px}
+.titlebar{margin:23px 0 19px}
+h1{font-size:clamp(31px,3.8vw,47px);line-height:1.1;margin:0 0 8px;letter-spacing:-.048em;font-weight:680}
+p{margin:0}a{color:var(--blue);text-underline-offset:4px}
+a.primary{font-weight:650;font-size:15px;text-decoration:none;white-space:nowrap}
+a:hover{text-decoration:underline}
+.shell{display:grid;grid-template-columns:minmax(0,1fr) minmax(310px,350px);border:1px solid var(--line);border-radius:20px;background:#fff;overflow:hidden}
+.stage{display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(ellipse at 36% 15%,#fff 0%,#f2f4f6 52%,#e8edf2 100%);min-width:0}
+.toolbar,.nav{padding:18px 22px;flex-wrap:wrap}
+.nav{justify-content:center;padding-top:0}
+button,select{background:white;color:var(--ink);font:inherit;font-size:14px;font-weight:560;padding:9px 13px;cursor:pointer;border-radius:9px;border:1px solid #cbd5e1;min-height:42px}
+button:hover,select:hover{border-color:var(--blue)}
+button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+button:focus-visible,select:focus-visible,input:focus-visible,#model:focus-visible{outline:3px solid #205ac5;outline-offset:3px}
+#model{width:100%;height:auto;display:block;touch-action:none;cursor:grab;user-select:none}
+#model:active{cursor:grabbing}
+#caption{font-size:15px;font-weight:630}
+aside{padding:22px 24px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:16px}
+fieldset{min-width:0;padding:0;border:0;margin:0}
+legend,label{font-size:15px;font-weight:670;padding:0}
+legend{margin:0 0 8px}.options{display:flex;gap:7px}
+.options>*{flex:1;padding:8px 4px}
+output,.numbers{font-variant-numeric:tabular-nums}
+output{font-size:15px;color:var(--blue);font-weight:650}
+input[type=range]{width:100%;accent-color:var(--blue);margin:7px 0 0;cursor:pointer;height:22px}
+select{width:100%;padding-left:10px}#sample{height:34px;width:34px;border-radius:50%;border:1px solid #14304035;flex:none}
+#finishLabel{display:block;margin-bottom:7px}
+.numbers{display:grid;grid-template-columns:1.35fr 1.35fr 1fr;gap:15px;padding:19px 24px;border:1px solid var(--line);border-width:1px 0 0;background:#fff}
+.numbers b{display:block;font-size:clamp(18px,2.3vw,29px);font-weight:650;letter-spacing:-.04em}
+.numbers small{display:block}
+.info{padding:21px 0;display:grid;grid-template-columns:1fr 1fr;gap:36px;font-size:15px;color:var(--muted)}
+.info h2{font-size:17px;color:var(--ink);margin:0 0 6px;letter-spacing:-.02em}
+footer{padding-top:17px;border-top:1px solid var(--line);flex-wrap:wrap}
+@media(max-width:850px){main{padding:16px}.shell,.info{grid-template-columns:1fr}.info{gap:18px}
+aside{border:0;border-top:1px solid var(--line);padding:20px}.titlebar{align-items:start;flex-direction:column;gap:8px}
+.toolbar{padding:12px 15px}.nav{gap:6px;padding:0 12px 14px}.nav button{padding:8px 10px;font-size:13px}
+.numbers{padding:12px;gap:5px}.numbers b{font-size:clamp(16px,4.3vw,22px)}.numbers small{font-size:12px}
+.brand{font-size:21px}header small{font-size:12px}#caption{font-size:13px}}
+</style>
+</head>
+<body><main>
+<header><span class="brand">Kestrelwork</span><small>Interactive design study</small></header>
+<div class="titlebar"><div><h1>Model 801 Workstation</h1><p class="muted">Compare layouts and see how much space the worktops need.</p></div>
+<a class="primary" href="https://kestrelwork.com/products/model-801-workstation?variant=68793982779701">Explore Model 801 ↗</a></div>
+<section class="shell" aria-label="Workstation configurator">
+<div class="stage">
+<div class="toolbar"><span id="caption">4 seats · Facing rows</span><button id="reset" type="button">Reset all</button></div>
+<svg id="model" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" tabindex="0" role="img" aria-label="Workstation preview" aria-describedby="help"></svg>
+<div class="nav"><button id="left" aria-label="Rotate left by 15 degrees">↶ 15°</button><button id="angle">3D view</button><button id="plan">Top view</button><button id="right" aria-label="Rotate right by 15 degrees">15° ↷</button></div>
+<div class="numbers" aria-live="polite" aria-atomic="true">
+<div><small>Length</small><b id="length"></b></div><div><small>Total depth</small><b id="depth"></b></div><div><small>Height</small><b>730 mm</b></div>
+</div></div>
+<aside>
+<fieldset><legend>Layout</legend><div class="options" id="rows"><button data-value="1">One row</button><button data-value="2">Facing rows</button></div></fieldset>
+<fieldset><legend>Seats</legend><div class="options" id="seats"><button data-value="1">2</button><button data-value="2">4</button><button data-value="3">6</button><button data-value="4">8</button></div></fieldset>
+<div><div class="row"><label for="w">Width per person</label><output for="w" id="wOut"></output></div><input id="w" type="range" min="48" max="60" step="0.5" value="55"></div>
+<div><div class="row"><label for="d">Depth per person</label><output for="d" id="dOut"></output></div><input id="d" type="range" min="24" max="30" step="0.5" value="27"></div>
+<div><label id="finishLabel" for="finish">Worktop</label><div class="row"><span id="sample"></span><select id="finish">
+<option>Yale Blue</option><option>Moss Green</option><option>Beige Luxor</option><option>Rosso Red</option><option>Oak veneer</option><option>Walnut veneer</option></select></div></div>
+<fieldset><legend>Leg design</legend><div class="options" id="style"><button data-value="Portal">Portal · Ø48</button><button data-value="Round">Round · Ø38</button></div></fieldset>
+<p id="help" class="muted">Drag the desk or focus it and use the arrow keys to rotate and tilt.</p>
+</aside></section>
+<div class="info">
+<section><h2>How the dimensions add up</h2><p id="math"></p></section>
+<section><h2>Planning a room</h2><p>Leave extra space for <a href="https://kestrelwork.com/collections/kestrelwork-ergonomic-office-chairs">office chairs</a>, walkways and cables. Model 801 is fixed at 730 mm. For adjustable height, compare <a href="https://kestrelwork.com/collections/kestrelwork-desks">standing desks</a>.</p></section>
+</div>
+<footer>Illustrative model for layout planning. Colours and frame details are approximate. Confirm the final specifications before ordering or fabrication.</footer>
+<noscript>Enable JavaScript to render the model and calculate the dimensions.</noscript>
+</main>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const model = $('model');
+const finishes = [
+ ['#4269a2','#173b6a'],['#658073','#304c42'],['#f2e1c4','#c9b595'],
+ ['#b65145','#7e302e'],['#eac698','#bd8859'],['#a67552','#66432e']
+];
+const initial = {rows:2,columns:2,width:55,depth:27,style:'Portal',finish:0,yaw:32,pitch:28};
+let state = {...initial};
+const fmt = x => x.toLocaleString('en-US',{maximumFractionDigits:2});
+const rad = x => x * Math.PI / 180;
+function dimensions(s){
+  const w = s.width * 25.4, d = s.depth * 25.4;
+  const length = w * s.columns + (s.columns - 1) * 4;
+  const depth = d * s.rows + (s.rows - 1) * 50;
+  return {w,d,length,depth,count:s.columns*s.rows};
+}
+// World coordinates in mm. The screen plane uses an orthographic camera.
+function render(){
+  const s=state, {w,d,length:L,depth:D,count}=dimensions(s);
+  const cy=Math.cos(rad(s.yaw)), sy=Math.sin(rad(s.yaw));
+  const cp=Math.cos(rad(s.pitch)), sp=Math.sin(rad(s.pitch));
+  const scale=Math.min(836/(Math.abs(cy)*L+Math.abs(sy)*D),
+    450/((Math.abs(sy)*L+Math.abs(cy)*D)*sp+730*cp));
+  const towards=(x,z)=>sy*x+cy*z;
+  const project=(x,y,z)=>[480+scale*(cy*x-sy*z),276+scale*(towards(x,z)*sp-(y-365)*cp)];
+  const plane=(x,y,z)=>'matrix('+[cy*scale,sy*sp*scale,-sy*scale,cy*sp*scale,...project(x,y,z)].join(' ')+')';
+  const [light,dark]=finishes[s.finish];
+  let svg='<defs>'+
+    '<linearGradient id="surface" x1="5%" y1="0%" x2="85%" y2="100%"><stop stop-color="'+light+'"/><stop offset="1" stop-color="'+dark+'"/></linearGradient>'+
+    '<linearGradient id="metal"><stop stop-color="#2c333c"/><stop offset=".25" stop-color="#545d68"/><stop offset=".62" stop-color="#292f39"/><stop offset="1" stop-color="#131921"/></linearGradient>'+
+    '<radialGradient id="shadow"><stop stop-color="#233149" stop-opacity=".28"/><stop offset="1" stop-color="#233149" stop-opacity="0"/></radialGradient>'+
+    '<pattern id="grain" width="660" height="120" patternUnits="userSpaceOnUse">'+
+    Array.from({length:15},(_,i)=>{
+      const y=5+i*8, a=4*Math.sin(i*1.8);
+      return '<path d="M0 '+y+' q100 '+a+' 220 0t220 0t220 0" fill="none" stroke="#522e16" opacity=".18" stroke-width="'+(1+i%3*.55)+'"/>';
+    }).join('')+'</pattern></defs>';
+  // Build surfaces in local coordinates and project them onto horizontal planes.
+  function slab(x,y,z,breadth,depth,radius,colour,edge='none',stroke=0){
+    return '<rect width="'+breadth+'" height="'+depth+'" transform="'+plane(x,y,z)+'" rx="'+radius+'" fill="'+colour+'" stroke="'+edge+'" stroke-width="'+stroke+'"/>';
+  }
+  function segment(a,b,mm,colour,cap='butt'){
+    return '<path d="M'+a.join(' ')+'L'+b.join(' ')+'" fill="none" stroke="'+colour+'" stroke-width="'+(mm*scale)+'" stroke-linecap="'+cap+'"/>';
+  }
+  function tube(a,b,diameter){
+    const r=diameter*scale/2, delta=Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI;
+    const len=Math.hypot(b[0]-a[0],b[1]-a[1]);
+    return '<g transform="translate('+a.join(' ')+') rotate('+(delta-90)+')">'+
+      '<rect x="'+(-r)+'" y="0" width="'+(r*2)+'" height="'+len+'" fill="url(#metal)"/>'+
+      '<ellipse cy="'+len+'" rx="'+r+'" ry="'+r*sp+'" fill="#161e27"/></g>';
+  }
+  const boards=[], supports=[];
+  for(let i=0;i<s.columns;i++){
+    for(let j=0;j<s.rows;j++){
+      const x=-L/2+i*(w+4),z=-D/2+j*(d+50);
+      boards.push({x,z,order:towards(x+w/2,z+d/2)});
+    }
+  }
+  boards.sort((a,b)=>a.order-b.order);
+  const portal=s.style==='Portal', diameter=portal?48:38;
+  for(let i=0;i<=s.columns;i++){
+    const outer=i===0||i===s.columns;
+    const x=i===0?-L/2+68:i===s.columns?L/2-68:-L/2+i*(w+4)-2;
+    const span=D/2-(outer?113:Math.min(205,D*.26));
+    const barHeight=portal&&outer?84:48;
+    const splay=(!outer&&!portal)?0:(694-barHeight-10)*Math.tan(rad(portal?5:7));
+    supports.push({x,span,splay,barHeight,order:towards(x,0)});
+  }
+  supports.sort((a,b)=>a.order-b.order);
+  const ground=plane(0,0,0);
+  if(s.pitch<89){
+    svg+='<g transform="'+ground+'"><ellipse rx="'+L*.6+'" ry="'+D*.68+'" fill="url(#shadow)"/></g>';
+    for(const {x,span,splay} of supports)for(const side of [-1,1]){
+      const p=project(x,0,side*(span+splay));
+      svg+='<ellipse cx="'+p[0]+'" cy="'+p[1]+'" rx="'+scale*115+'" ry="'+scale*68*sp+'" fill="url(#shadow)"/>';
+    }
+    for(const {x,span,splay,barHeight:h} of supports){
+      for(const side of [-Math.sign(cy||1),Math.sign(cy||1)]){
+        const footZ=side*(span+splay);
+        svg+=tube(project(x,694-h+6,side*span),project(x,10,footZ),diameter);
+        svg+=tube(project(x,10,footZ),project(x,0,footZ),diameter*.80);
+      }
+      const barW=portal?49:38;
+      const a=x-barW/2, b=x+barW/2, k=span+diameter/2;
+      const sideX=sy>0?b:a, sideZ=cy>0?k:-k;
+      function face(points,fill){
+        return '<polygon points="'+points.map(p=>project(...p).join(',')).join(' ')+'" fill="'+fill+'"/>';
+      }
+      svg+=face([[sideX,694,-k],[sideX,694,k],[sideX,694-h,k],[sideX,694-h,-k]],'#2a3441');
+      svg+=face([[a,694,sideZ],[b,694,sideZ],[b,694-h,sideZ],[a,694-h,sideZ]],'#171d25');
+      svg+=slab(a,694,-k,barW,2*k,0,'#5c626a');
+      for(const side of [-1,1])svg+=segment(project(x,692,k*side*.75),project(x,708,k*side*.75),28,'#161e28');
+    }
+    for(const {x,z} of boards)for(const offset of [.23,.77]){
+      svg+=segment(project(x+92,680,z+d*offset),project(x+w-92,680,z+d*offset),37,'#2e3946');
+    }
+  }
+  if(s.rows===2)svg+=slab(-L/2+8,702,-28,L-16,56,5,'#323b48');
+  for(const {x,z} of boards){
+    if(s.pitch<89){
+      for(let t=0;t<=23;t+=2){
+        const fill=t===0?'#704628':t%6===0?'#b88958':'#e7c296';
+        svg+=slab(x,706+t,z,w,d,29,fill);
+      }
+    }
+    svg+=slab(x,730,z,w,d,29,'url(#surface)','#18273980',Math.max(1.4,0.9/scale));
+    if(s.finish>=4)svg+=slab(x,730,z,w,d,29,'url(#grain)');
+  }
+  model.innerHTML=svg;
+  model.setAttribute('aria-label',count+' seats, '+s.style+' supports, '+fmt(L)+' by '+fmt(D)+' millimetres, view at '+Math.round(s.pitch)+' degrees elevation');
+  $('angle').setAttribute('aria-pressed',String(s.pitch<89));
+  $('plan').setAttribute('aria-pressed',String(s.pitch>=89));
+}
+function update(){
+  const s=state, m=dimensions(s);
+  for(const id of ['rows','seats','style']){
+    const key=id==='seats'?'columns':id;
+    for(const button of $(id).querySelectorAll('button')){
+      if(id==='seats')button.textContent=Number(button.dataset.value)*s.rows;
+      button.setAttribute('aria-pressed',String(button.dataset.value===String(s[key])));
+    }
+  }
+  $('w').value=s.width;$('d').value=s.depth;
+  $('wOut').textContent=s.width+' in';$('dOut').textContent=s.depth+' in';
+  $('finish').selectedIndex=s.finish;
+  $('sample').style.background='linear-gradient(135deg,'+finishes[s.finish].join(',')+')';
+  $('length').textContent=fmt(m.length)+' mm';$('depth').textContent=fmt(m.depth)+' mm';
+  $('caption').textContent=m.count+(m.count===1?' seat':' seats')+' · '+(s.rows===1?'One row':'Facing rows');
+  $('math').textContent='Length = '+s.columns+' × '+fmt(m.w)+' mm'+(s.columns>1?' + '+(s.columns-1)+' × 4 mm for the joins':'')+'. Depth = '+(s.rows===2?'2 × '+fmt(m.d)+' mm + 50 mm for the centre channel':fmt(m.d)+' mm')+'.';
+  render();
+}
+for(const id of ['rows','seats','style']){
+  $(id).addEventListener('click',e=>{
+    const v=e.target.dataset.value;if(!v)return;
+    if(id==='style')state.style=v;
+    else state[id==='seats'?'columns':id]=Number(v);
+    update();
+  });
+}
+$('w').oninput=e=>{state.width=Number(e.target.value);update()};
+$('d').oninput=e=>{state.depth=Number(e.target.value);update()};
+$('finish').onchange=e=>{state.finish=e.target.selectedIndex;update()};
+$('reset').onclick=()=>{state={...initial};update()};
+$('plan').onclick=()=>{state.yaw=0;state.pitch=90;render()};
+$('angle').onclick=()=>{state.yaw=initial.yaw;state.pitch=initial.pitch;render()};
+function move(yaw,pitch){state.yaw=yaw%360;state.pitch=Math.max(13,Math.min(90,pitch));render()}
+$('left').onclick=()=>move(state.yaw-15,state.pitch);
+$('right').onclick=()=>move(state.yaw+15,state.pitch);
+model.addEventListener('keydown',e=>{
+  const inc={ArrowLeft:[-5,0],ArrowRight:[5,0],ArrowUp:[0,5],ArrowDown:[0,-5]}[e.key];
+  if(inc){e.preventDefault();move(state.yaw+inc[0],state.pitch+inc[1])}
+});
+let drag=null;
+model.addEventListener('pointerdown',e=>{
+  if(e.button!==0||drag)return;
+  model.setPointerCapture(e.pointerId);
+  drag={x:e.clientX,y:e.clientY,id:e.pointerId,yaw:state.yaw,pitch:state.pitch};
+});
+model.addEventListener('pointermove',e=>{
+  if(!drag||e.pointerId!==drag.id)return;
+  move(drag.yaw+(e.clientX-drag.x)*.45,drag.pitch-(e.clientY-drag.y)*.25);
+});
+model.addEventListener('lostpointercapture',()=>{drag=null});
+update();
+</script>
+</body></html>
